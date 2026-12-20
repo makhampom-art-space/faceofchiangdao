@@ -451,7 +451,7 @@ body.lock .dock{transform:translateY(110%)}
    Face of Chiang Dao — หน้าจองบัตร (ลูกค้า)
    ข้อความทั้งหมดมาจากชีต Config ผ่าน T('KEY','ค่า default')
    ========================================================= */
-const APP_VERSION = '1.8.2';
+const APP_VERSION = '1.8.3';
 const API_URL = 'https://script.google.com/macros/s/AKfycbydHv3bKx8guh2Ck6JY5KjO8vMV0NSjC0NQR-5dON7xwmP0LGRTuXvnLDJo2Pg4D4za/exec';
 const STORE_KEY = 'fcd_tickets_v1';
 const REFRESH_MS = 60000;
@@ -758,8 +758,9 @@ function renderStatus() {
     if (STATE.r1Open) left += Math.max(0, seatsLeft(s, 1));
     if (STATE.r2Open) left += Math.max(0, seatsLeft(s, 2));
   });
-  const ev = eventTime('14:30');
-  const days = ev && !isNaN(ev) ? Math.ceil((ev - new Date()) / 86400000) : null;
+  // นับเป็นวันตามปฏิทินเวลาไทย (เปลี่ยนตอนเที่ยงคืน) ไม่ใช่นับชั่วโมงถึงเวลาเริ่มงาน
+  const todayTH = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
+  const days = Math.round((Date.parse(eventDay() + 'T00:00:00Z') - Date.parse(todayTH + 'T00:00:00Z')) / 86400000);
   const when = days === null ? '' : days > 1 ? fmt(T('COUNTDOWN_DAYS', 'อีก {d} วัน'), { d: days }) : (days === 1 ? T('COUNTDOWN_TOMORROW', 'พรุ่งนี้แล้ว!') : T('COUNTDOWN_TODAY', 'วันนี้!'));
   const seats = (STATE.r1Open || STATE.r2Open)
     ? fmt(T('STATUS_SEATS', 'ฐานกิจกรรมเหลือ {n} ที่นั่ง'), { n: left })
