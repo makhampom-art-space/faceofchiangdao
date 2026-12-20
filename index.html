@@ -35,6 +35,9 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 a{color:inherit}
 .ico{width:1em;height:1em;fill:currentColor;flex:none}
 [hidden]{display:none!important}
+/* ข้อความจากชีต: ขึ้นบรรทัดตามที่เคาะในเซลล์ (Ctrl/⌘ + Enter) */
+[data-t],.s-card .h,.s-card .d,.e-card .h,.e-card .d,.e-card time,.t-card time,.t-card span,.plan .h,.plan .d,.c-item b,.c-item span,.detail p,.opt .t b,.opt .t small,.note span,.sec-title,.sum-row span,.sum-row b,.tk-row span,.tk-row b,.tk-top h3,.tk-top p,.tk-hint,.sheet-head h2,.field label,.field small,#statusText,.notes span,.c-sub{white-space:pre-line}
+.btn [data-t],.brand [data-t],.pill [data-t]{white-space:nowrap}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 /* ---------- top bar ---------- */
@@ -409,7 +412,7 @@ body.lock .dock{transform:translateY(110%)}
    Face of Chiang Dao — หน้าจองบัตร (ลูกค้า)
    ข้อความทั้งหมดมาจากชีต Config ผ่าน T('KEY','ค่า default')
    ========================================================= */
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.3.0';
 const API_URL = 'https://script.google.com/macros/s/AKfycbydHv3bKx8guh2Ck6JY5KjO8vMV0NSjC0NQR-5dON7xwmP0LGRTuXvnLDJo2Pg4D4za/exec';
 const STORE_KEY = 'fcd_tickets_v1';
 const REFRESH_MS = 60000;
