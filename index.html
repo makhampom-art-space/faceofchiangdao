@@ -692,7 +692,7 @@ function renderStatus() {
   const days = ev ? Math.ceil((ev - new Date()) / 86400000) : 0;
   const when = days > 1 ? fmt(T('COUNTDOWN_DAYS', 'อีก {d} วัน'), { d: days }) : (days === 1 ? T('COUNTDOWN_TOMORROW', 'พรุ่งนี้แล้ว!') : T('COUNTDOWN_TODAY', 'วันนี้!'));
   const seats = (STATE.r1Open || STATE.r2Open)
-    ? fmt(T('STATUS_SEATS', 'ที่นั่งฐานกิจกรรมเหลือ {n} ที่'), { n: left })
+    ? fmt(T('STATUS_SEATS', 'ฐานกิจกรรมเหลือ {n} ที่นั่ง'), { n: left })
     : T('STATUS_WS_CLOSED', 'ฐานกิจกรรมปิดรับจองออนไลน์แล้ว');
   setStatus(`<b>${esc(when)}</b> · ${esc(seats)}`, false);
 }
