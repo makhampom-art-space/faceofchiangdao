@@ -451,7 +451,7 @@ body.lock .dock{transform:translateY(110%)}
    Face of Chiang Dao — หน้าจองบัตร (ลูกค้า)
    ข้อความทั้งหมดมาจากชีต Config ผ่าน T('KEY','ค่า default')
    ========================================================= */
-const APP_VERSION = '1.8.0';
+const APP_VERSION = '1.8.1';
 const API_URL = 'https://script.google.com/macros/s/AKfycbydHv3bKx8guh2Ck6JY5KjO8vMV0NSjC0NQR-5dON7xwmP0LGRTuXvnLDJo2Pg4D4za/exec';
 const STORE_KEY = 'fcd_tickets_v1';
 const REFRESH_MS = 60000;
@@ -1192,16 +1192,28 @@ async function saveTicketImage(b) {
     g.fillStyle = '#C8B273'; g.font = `600 30px ${F}`; g.fillText(T('EVENT_DATE_TEXT', 'วันเสาร์ที่ 16 มกราคม 2570') + ' · ' + T('HERO_TIME_TEXT', '14.30–19.00 น.'), 120, 324);
     const qc = document.createElement('canvas'); drawQR(qc, b.code);
     g.imageSmoothingEnabled = false; g.drawImage(qc, (W - 440) / 2, 430, 440, 440); g.imageSmoothingEnabled = true;
-    g.fillStyle = '#262b2b'; g.font = `800 64px ui-monospace, Menlo, monospace`; g.textAlign = 'center'; g.fillText(b.code, W / 2, 950); g.textAlign = 'left';
+    g.fillStyle = '#262b2b'; g.font = `800 64px ui-monospace, Menlo, monospace`; g.textAlign = 'left'; g.fillText(b.code, (W - g.measureText(b.code).width) / 2, 950);
     g.setLineDash([16, 14]); g.strokeStyle = 'rgba(38,43,43,.25)'; g.lineWidth = 4; g.beginPath(); g.moveTo(120, 1010); g.lineTo(W - 120, 1010); g.stroke(); g.setLineDash([]);
     let y = 1080;
-    const row = (k, v) => { g.fillStyle = '#6b7171'; g.font = `500 34px ${F}`; g.fillText(k, 120, y); g.fillStyle = '#262b2b'; g.font = `700 36px ${F}`; g.textAlign = 'right'; g.fillText(v, W - 120, y); g.textAlign = 'left'; y += 62; };
+    // แถวข้อมูล: ป้ายชิดซ้าย ค่าชิดขวา — วัดความกว้างเอง (iOS จัดข้อความไทยชิดขวาด้วย textAlign ไม่ถูก)
+    const row = (k, v) => {
+      g.textAlign = 'left';
+      g.fillStyle = '#6b7171'; g.font = `500 34px ${F}`; g.fillText(k, 120, y);
+      const maxW = W - 240 - g.measureText(k).width - 40;
+      let size = 36, t = String(v || '');
+      g.font = `700 ${size}px ${F}`;
+      while (g.measureText(t).width > maxW && size > 26) { size -= 2; g.font = `700 ${size}px ${F}`; }
+      if (g.measureText(t).width > maxW) { while (t.length > 1 && g.measureText(t + '…').width > maxW) t = t.slice(0, -1); t += '…'; }
+      g.fillStyle = '#262b2b'; g.fillText(t, W - 120 - g.measureText(t).width, y);
+      y += 62;
+    };
     row(T('TK_NAME', 'ชื่อ'), b.name);
     if (b.r1) row(T('ROUND1_SHORT', 'รอบ 1'), b.r1.name);
     if (b.r2) row(T('ROUND2_SHORT', 'รอบ 2'), b.r2.name);
     rr(g, 110, H - 250, W - 220, 120, 24); g.fillStyle = '#e2e2da'; g.fill();
     g.fillStyle = '#6b7171'; g.font = `500 30px ${F}`; g.fillText(T('TOTAL_LABEL', 'ยอดชำระหน้างาน') + ' · ' + T('PAY_METHODS', 'PromptPay / เงินสด'), 140, H - 178);
-    g.fillStyle = '#6E3B41'; g.font = `800 60px ${F}`; g.textAlign = 'right'; g.fillText((Number(b.amount) || 0) + '.-', W - 140, H - 168); g.textAlign = 'left';
+    const amt = (Number(b.amount) || 0) + '.-';
+    g.fillStyle = '#6E3B41'; g.font = `800 60px ${F}`; g.textAlign = 'left'; g.fillText(amt, W - 140 - g.measureText(amt).width, H - 168);
     const blob = await new Promise(r => c.toBlob(r, 'image/png'));
     const file = new File([blob], `FaceOfChiangDao-${b.code}.png`, { type: 'image/png' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
