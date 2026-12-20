@@ -172,7 +172,7 @@ body.lock .fab{transform:scale(.4);opacity:0;pointer-events:none}
 .plan .d{grid-column:1/-1;margin:0;font-size:15.5px;color:var(--muted)}
 .plan .price{font-size:25px;font-weight:800;color:var(--candle);line-height:1}
 .plan .price small{font-size:14.5px;font-weight:600;color:var(--muted)}
-.plan .badge{position:absolute;top:-10px;right:14px;padding:2px 10px;border-radius:999px;background:var(--firefly);color:#23270a;font-size:13.5px;font-weight:800}
+.plan .badge{display:inline-block;vertical-align:3px;margin-left:8px;padding:1px 10px;line-height:1.5;border-radius:999px;background:var(--firefly);color:#23270a;font-size:13.5px;font-weight:800}
 .plan.on{box-shadow:inset 0 0 0 2px var(--firefly),0 0 28px -8px rgba(198,199,35,.55)}
 .plan[disabled]{opacity:.45}
 .notes{margin:12px var(--pad) 0;padding:0;list-style:none;font-size:14.5px;color:var(--muted)}
@@ -180,7 +180,7 @@ body.lock .fab{transform:scale(.4);opacity:0;pointer-events:none}
 .notes .ico{color:var(--flame);margin-top:4px;font-size:13.5px}
 
 /* info + footer */
-footer.site{padding:28px var(--pad) calc(110px + var(--safe-b));text-align:center;color:var(--dim);font-size:14px}
+footer.site{padding:8px var(--pad) calc(110px + var(--safe-b));text-align:center;color:var(--dim);font-size:14px}
 footer.site .logos{height:34px;margin:0 auto 16px;opacity:.9}
 footer.site .credit{margin:26px 0 0;font-size:12.5px;line-height:1.5;letter-spacing:0;color:rgba(239,239,234,.38)}
 footer.site .closing{color:var(--gold);font-weight:700;font-size:17px;margin:0 0 14px}
@@ -447,7 +447,7 @@ body.lock .dock{transform:translateY(110%)}
    Face of Chiang Dao — หน้าจองบัตร (ลูกค้า)
    ข้อความทั้งหมดมาจากชีต Config ผ่าน T('KEY','ค่า default')
    ========================================================= */
-const APP_VERSION = '1.6.0';
+const APP_VERSION = '1.6.1';
 const API_URL = 'https://script.google.com/macros/s/AKfycbydHv3bKx8guh2Ck6JY5KjO8vMV0NSjC0NQR-5dON7xwmP0LGRTuXvnLDJo2Pg4D4za/exec';
 const STORE_KEY = 'fcd_tickets_v1';
 const REFRESH_MS = 60000;
@@ -724,8 +724,7 @@ function pkgAvailable(pkg) {
 function renderPlans() {
   $('#plans').innerHTML = PKGS.map((p, i) => `
     <button class="plan rv" data-pkg="${p}" style="transition-delay:${i * 70}ms" ${pkgAvailable(p) ? '' : 'disabled'}>
-      ${p === 'FULL' ? `<span class="badge">${esc(T('PKG_BEST_BADGE', 'คุ้มสุด'))}</span>` : ''}
-      <span class="h">${esc(pkgName(p))}</span>
+      <span class="h">${esc(pkgName(p))}${p === 'FULL' ? `<span class="badge">${esc(T('PKG_BEST_BADGE', 'คุ้มสุด'))}</span>` : ''}</span>
       <span class="price">${price(p)}<small> ${esc(p === 'WORKSHOP' ? T('UNIT_PER_STATION', 'บาท/ฐาน') : T('UNIT_BAHT', 'บาท'))}</small></span>
       <span class="d">${esc(pkgDesc(p))}</span>
     </button>`).join('');
