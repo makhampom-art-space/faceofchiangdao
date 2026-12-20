@@ -36,7 +36,7 @@ a{color:inherit}
 .ico{width:1em;height:1em;fill:currentColor;flex:none}
 [hidden]{display:none!important}
 /* ข้อความจากชีต: ขึ้นบรรทัดตามที่เคาะในเซลล์ (Ctrl/⌘ + Enter) */
-[data-t],.s-card .h,.s-card .d,.e-card .h,.e-card .d,.e-card time,.tl time,.tl .tx b,.plan .h,.plan .d,.c-item b,.c-item span,.detail p,.opt .t b,.opt .t small,.note span,.sec-title,.sum-row span,.sum-row b,.tk-row span,.tk-row b,.tk-top h3,.tk-top p,.tk-hint,.sheet-head h2,.field label,.field small,#statusText,.notes span,.c-sub{white-space:pre-line}
+[data-t],.s-card .h,.s-card .d,.e-card .h,.e-card .d,.e-card .tm,.tl time,.tl .tx b,.plan .h,.plan .d,.c-item b,.c-item span,.detail p,.opt .t b,.opt .t small,.note span,.sec-title,.sum-row span,.sum-row b,.tk-row span,.tk-row b,.tk-top h3,.tk-top p,.tk-hint,.sheet-head h2,.field label,.field small,#statusText,.notes span,.c-sub{white-space:pre-line}
 .btn [data-t],.brand [data-t],.pill [data-t]{white-space:nowrap}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
@@ -102,15 +102,16 @@ body.lock .fab{transform:scale(.4);opacity:0;pointer-events:none}
 /* station card (portrait, like a movie cover) */
 .s-card{position:relative;width:212px;height:212px;border-radius:var(--r);overflow:hidden;text-align:left;background:var(--card);box-shadow:0 10px 28px -14px rgba(0,0,0,.6);isolation:isolate}
 .s-card .art{z-index:-1}
-.s-card .num{position:absolute;top:12px;left:14px;font-weight:800;font-size:14.5px;color:var(--firefly);letter-spacing:.06em}
-.s-card .big{position:absolute;top:12px;right:12px;display:flex}
-.s-card .big .ico{width:64px;height:64px;color:var(--candle);filter:drop-shadow(0 0 14px rgba(247,208,96,.45));animation:float 5s ease-in-out infinite}
+.s-card .top{position:absolute;top:12px;left:14px;right:12px}
+.s-card .num{display:block;font-weight:800;font-size:14.5px;line-height:1.4;color:var(--firefly);letter-spacing:.06em}
+.s-card .big{float:right;display:flex;margin:0 0 4px 8px}
+.s-card .big .ico{width:50px;height:50px;color:var(--candle);filter:drop-shadow(0 0 14px rgba(247,208,96,.45));animation:float 5s ease-in-out infinite}
 .s-card:nth-child(2n) .big .ico{animation-delay:-2.5s}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .s-card .txt{position:absolute;inset:auto 12px 12px}
-.s-card .h,.s-card .d,.e-card .h,.e-card .d,.e-card time{display:block}
-.s-card .h{margin:0;font-size:16.5px;line-height:1.3;font-weight:700}
-.s-card .d{margin:3px 0 8px;font-size:13.5px;line-height:1.35;color:var(--muted);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.s-card .h,.s-card .d,.e-card .h,.e-card .d{display:block}
+.s-card .h{margin:2px 0 0;font-size:16.5px;line-height:1.3;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.s-card .d{margin:3px 0 8px;font-size:13.5px;line-height:1.35;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .seats{display:flex;gap:6px}
 .seat{flex:1;padding:4px 0;border-radius:8px;background:rgba(239,239,234,.12);text-align:center;font-size:12.5px;line-height:1.3;font-weight:600}
 .seat b{display:block;font-size:14.5px}
@@ -149,9 +150,9 @@ body.lock .fab{transform:scale(.4);opacity:0;pointer-events:none}
 .e-card .art::after{background:linear-gradient(90deg,rgba(36,41,41,.94) 34%,rgba(36,41,41,.2))}
 .e-card .ico.big{position:absolute;right:20px;top:50%;width:56px;height:56px;margin-top:-28px;color:var(--candle);filter:drop-shadow(0 0 16px rgba(247,208,96,.4));animation:float 6s ease-in-out infinite}
 .e-card .txt{position:absolute;inset:14px 90px 14px 16px;display:flex;flex-direction:column;justify-content:flex-end}
-.e-card time{font-size:13.5px;font-weight:700;color:var(--firefly)}
 .e-card .h{margin:2px 0 0;font-size:16.5px;line-height:1.3;font-weight:700}
 .e-card .d{margin:4px 0 0;font-size:13.5px;color:var(--muted);line-height:1.35}
+.e-card .tm{position:absolute;left:56px;top:14px;height:32px;display:flex;align-items:center;font-size:14.5px;font-weight:700;color:var(--firefly);white-space:nowrap}
 .e-card .play{position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:rgba(239,239,234,.16);display:grid;place-items:center}
 .e-card .play .ico{font-size:14.5px;margin-left:2px}
 
@@ -236,7 +237,7 @@ body.lock .dock{transform:translateY(110%)}
 .opt.on .chk::after{content:"";width:8px;height:8px;border-radius:50%;background:#23270a}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:12px;background:rgba(239,239,234,.08);margin:0 0 12px}
 .seg button{min-height:44px;border-radius:9px;font-weight:700;font-size:15.5px;line-height:1.25}
-.seg button small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.seg button small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;font-weight:500;font-size:13px;color:var(--muted)}
 .seg button.on{background:var(--firefly);color:#23270a}
 .seg button.on small{color:#3b3f12}
 .seg button[disabled]{opacity:.35}
@@ -273,7 +274,9 @@ body.lock .dock{transform:translateY(110%)}
 .tk-top{position:relative;padding:16px 18px 14px;background:var(--forest);color:var(--cloud);isolation:isolate;overflow:hidden}
 .tk-top .art{z-index:-1;background-size:200% auto;background-position:50% 30%}
 .tk-top .art::after{background:linear-gradient(to bottom,rgba(56,63,63,.4),rgba(56,63,63,.92))}
-.tk-top small{display:block;font-size:12.5px;letter-spacing:.12em;font-weight:700;color:var(--firefly);text-transform:uppercase}
+.tk-top small{display:block;font-weight:700;line-height:1.4}
+.tk-top small.h1{font-size:15px;color:var(--firefly)}
+.tk-top small.h2{font-size:13.5px;color:var(--cloud);opacity:.85;margin-bottom:6px}
 .tk-top h3{margin:2px 0 0;font-size:21.5px;font-weight:800;line-height:1.2}
 .tk-top p{margin:2px 0 0;font-size:14.5px;color:var(--gold);font-weight:600}
 .tk-qr{display:flex;flex-direction:column;align-items:center;padding:18px 18px 8px}
@@ -447,7 +450,7 @@ body.lock .dock{transform:translateY(110%)}
    Face of Chiang Dao — หน้าจองบัตร (ลูกค้า)
    ข้อความทั้งหมดมาจากชีต Config ผ่าน T('KEY','ค่า default')
    ========================================================= */
-const APP_VERSION = '1.6.1';
+const APP_VERSION = '1.7.0';
 const API_URL = 'https://script.google.com/macros/s/AKfycbydHv3bKx8guh2Ck6JY5KjO8vMV0NSjC0NQR-5dON7xwmP0LGRTuXvnLDJo2Pg4D4za/exec';
 const STORE_KEY = 'fcd_tickets_v1';
 const REFRESH_MS = 60000;
@@ -614,10 +617,12 @@ function renderStations() {
   rail.innerHTML = STATIONS.map((s, i) => `
     <button class="s-card rv" data-station="${esc(s.id)}" style="transition-delay:${i * 60}ms">
       <span class="art" style="background-position:${STATION_ART[s.id] || '50% 50%'};animation-delay:-${i * 3}s"></span>
-      <span class="num">${String(i + 1).padStart(2, '0')}</span>
-      <span class="big">${icon(STATION_ICON[s.id] || 'star')}</span>
-      <span class="txt">
+      <span class="top">
+        <span class="big">${icon(STATION_ICON[s.id] || 'star')}</span>
+        <span class="num">${String(i + 1).padStart(2, '0')}</span>
         <span class="h">${esc(s.name)}</span>
+      </span>
+      <span class="txt">
         <span class="d">${esc(s.host)}</span>
         <span class="seats">${seatChip(s, 1)}${seatChip(s, 2)}</span>
       </span>
@@ -691,20 +696,20 @@ function showItems() {
     };
   });
 }
-function showTitle(s) {
-  return s.k === 'CINEMA' ? `${s.text} (${s.time})` : s.text;
-}
+function showTitle(s) { return s.text; }
+/** บรรทัดรองของการ์ดการแสดง: ผู้แสดง / หนัง = เวลาฉาย (CINEMA_TIME) */
+function showSub(s) { return s.k === 'CINEMA' ? s.time : s.by; }
 function renderShows() {
   const items = showItems();
   $('#showRail').innerHTML = items.map((s, i) => `
     <button class="e-card rv" data-show="${i}" style="transition-delay:${i * 60}ms">
       <span class="art" style="background-position:${s.art};animation-delay:-${i * 4}s"></span>
       <span class="play">${icon('play')}</span>
+      <time class="tm">${esc(s.k === 'CINEMA' ? T('CINEMA_LABEL', 'ปิดงาน') : s.time)}</time>
       ${icon(s.icon, 'big')}
       <span class="txt">
-        <time>${esc(s.k === 'CINEMA' ? T('CINEMA_LABEL', 'ปิดงาน') : s.time)}</time>
-        <span class="h">${esc(showTitle(s))}</span>
-        ${s.by ? `<span class="d">${esc(s.by)}</span>` : ''}
+        <span class="h">${esc(s.text)}</span>
+        ${showSub(s) ? `<span class="d">${esc(showSub(s))}</span>` : ''}
       </span>
     </button>`).join('');
   $$('.e-card').forEach(b => b.addEventListener('click', () => openShow(items[+b.dataset.show])));
@@ -713,7 +718,7 @@ function renderShows() {
 function renderConcept() {
   const def = [['ข้าว', 'ความอุดมสมบูรณ์และการแบ่งปัน'], ['ไฟ', 'ความอบอุ่น ความหวัง และศรัทธา'], ['มือ', 'การลงแรงและช่วยเหลือกัน'], ['ป่า', 'ธรรมชาติและสิ่งศักดิ์สิทธิ์'], ['ชุมชน', 'พลังของการอยู่ร่วมกัน']];
   $('#concept').innerHTML = def.map((d, i) => `
-    <div class="c-item rv" style="transition-delay:${i * 70}ms"><div class="c-top"><b>${esc(T('CONCEPT' + (i + 1) + '_NAME', d[0]))}</b>${icon(['c-rice', 'c-fire', 'c-hand', 'c-forest', 'c-people'][i], 'c-ic')}</div><span>${esc(T('CONCEPT' + (i + 1) + '_TEXT', d[1]))}</span></div>`).join('');
+    <div class="c-item rv" style="transition-delay:${i * 70}ms"><div class="c-top">${icon(['c-rice', 'c-fire', 'c-hand', 'c-forest', 'c-people'][i], 'c-ic')}<b>${esc(T('CONCEPT' + (i + 1) + '_NAME', d[0]))}</b></div><span>${esc(T('CONCEPT' + (i + 1) + '_TEXT', d[1]))}</span></div>`).join('');
 }
 
 function pkgAvailable(pkg) {
@@ -873,16 +878,21 @@ function applyPre() {
   if (BK.pkg === 'WORKSHOP') { const r = ok(1) ? 1 : (ok(2) ? 2 : 0); if (r) { BK.round = r; BK.station = s.id; } }
   if (BK.pkg === 'FULL') { if (ok(1)) BK.r1 = s.id; else if (ok(2)) BK.r2 = s.id; }
 }
-function steps() { return BK.pkg === 'PERFORMANCE' ? ['pkg', 'info'] : ['pkg', 'station', 'info']; }
+function steps() {
+  if (BK.pkg === 'PERFORMANCE') return ['pkg', 'info'];
+  if (BK.pkg === 'FULL') return ['pkg'].concat(STATE.r1Open ? ['r1'] : [], STATE.r2Open ? ['r2'] : [], ['info']);
+  return ['pkg', 'station', 'info'];
+}
 
 function renderBooking() {
   const st = steps();
   if (BK.step >= st.length) BK.step = st.length - 1;
   const cur = st[BK.step];
-  const titles = { pkg: T('STEP_PKG_TITLE', 'เลือกบัตร'), station: T('STEP_STATION_TITLE', 'เลือกฐานกิจกรรม'), info: T('STEP_INFO_TITLE', 'ข้อมูลผู้จอง') };
+  const titles = { pkg: T('STEP_PKG_TITLE', 'เลือกบัตร'), station: T('STEP_STATION_TITLE', 'เลือกฐานกิจกรรม'), r1: T('STEP_R1_TITLE', 'เลือกฐาน · รอบที่ 1'), r2: T('STEP_R2_TITLE', 'เลือกฐาน · รอบที่ 2'), info: T('STEP_INFO_TITLE', 'ข้อมูลผู้จอง') };
   let body = '';
   if (cur === 'pkg') body = bodyPkg();
-  if (cur === 'station') body = BK.pkg === 'FULL' ? bodyFull() : bodyWorkshop();
+  if (cur === 'station') body = bodyWorkshop();
+  if (cur === 'r1' || cur === 'r2') body = bodyFullRound(cur === 'r1' ? 1 : 2);
   if (cur === 'info') body = bodyInfo();
   const back = BK.step > 0 ? `<button class="btn ghost" id="bkBack">${esc(T('BTN_BACK', 'ย้อนกลับ'))}</button>` : `<button class="btn ghost" data-close>${esc(T('BTN_CANCEL', 'ยกเลิก'))}</button>`;
   const nextLabel = cur === 'info' ? T('BTN_CONFIRM', 'ยืนยันการจอง') : T('BTN_NEXT', 'ถัดไป');
@@ -922,14 +932,18 @@ function stationOpt(s, round, selected, otherSel) {
 function closedNote() {
   return `<div class="note ok">${icon('info')}<span>${esc(T('ROUND_CLOSED_NOTE', 'รอบนี้ปิดรับจองออนไลน์แล้ว — เลือกฐานได้ที่หน้างาน'))}</span></div>`;
 }
-function bodyFull() {
-  const sec = r => {
-    const open = r === 1 ? STATE.r1Open : STATE.r2Open;
-    const sel = r === 1 ? BK.r1 : BK.r2, other = r === 1 ? BK.r2 : BK.r1;
-    return `<div class="sec-title">${esc(T('ROUND' + r + '_LABEL', r === 1 ? 'รอบที่ 1 · 15.00–15.50 น.' : 'รอบที่ 2 · 16.00–16.50 น.'))}</div>` +
-      (open ? STATIONS.map(s => stationOpt(s, r, sel, other)).join('') : closedNote());
+/** Full Pass: หน้าเลือกฐานทีละรอบ (หน้าตาเดียวกับ Workshop) */
+function bodyFullRound(r) {
+  const rb = x => {
+    const open = x === 1 ? STATE.r1Open : STATE.r2Open, picked = x === 1 ? BK.r1 : BK.r2;
+    const st = picked ? stationById(picked) : null;
+    return `<button data-fseg="${x}" class="${x === r ? 'on' : ''}" ${open ? '' : 'disabled'}>${esc(T('ROUND' + x + '_SHORT', 'รอบ ' + x))}<small>${esc(st ? st.name : T('ROUND' + x + '_TIME', x === 1 ? '15.00–15.50' : '16.00–16.50'))}${open ? '' : ' · ' + esc(T('SEAT_CLOSED', 'ปิดแล้ว'))}</small></button>`;
   };
-  return `<p class="c-sub" style="padding:0;margin:0 0 4px">${esc(T('FULL_PICK_HINT', 'เลือก 1 ฐานต่อรอบ และต้องเป็นคนละฐาน'))}</p>` + sec(1) + sec(2);
+  const sel = r === 1 ? BK.r1 : BK.r2, other = r === 1 ? BK.r2 : BK.r1;
+  return `<p class="c-sub" style="padding:0;margin:0 0 10px">${esc(T('FULL_PICK_HINT', 'เลือก 1 ฐานต่อรอบ และต้องเป็นคนละฐาน'))}</p>
+    <div class="seg">${rb(1)}${rb(2)}</div>
+    <div class="sec-title">${esc(T('ROUND' + r + '_LABEL', r === 1 ? 'รอบที่ 1 · 15.00–15.50 น.' : 'รอบที่ 2 · 16.00–16.50 น.'))}</div>
+    ${STATIONS.map(s => stationOpt(s, r, sel, other)).join('')}`;
 }
 function bodyWorkshop() {
   const rb = r => {
@@ -970,10 +984,9 @@ function validPhone(v) {
 function canNext() {
   const cur = steps()[BK.step];
   if (cur === 'pkg') return !!BK.pkg;
-  if (cur === 'station') {
-    if (BK.pkg === 'FULL') return (!STATE.r1Open || BK.r1) && (!STATE.r2Open || BK.r2);
-    return !!(BK.round && BK.station);
-  }
+  if (cur === 'station') return !!(BK.round && BK.station);
+  if (cur === 'r1') return !!BK.r1;
+  if (cur === 'r2') return !!BK.r2;
   return true;
 }
 function updateNext() { const b = $('#bkNext'); if (b && !BK.busy) b.disabled = !canNext(); }
@@ -993,14 +1006,23 @@ function bindBooking(cur) {
       $$('.opt', body).forEach(x => x.classList.toggle('on', x === b)); updateNext();
     }));
   }
+  if (cur === 'r1' || cur === 'r2') {
+    $$('[data-fseg]', body).forEach(b => b.addEventListener('click', () => {
+      const k = steps().indexOf('r' + b.dataset.fseg); if (k >= 0) { BK.step = k; renderBooking(); }
+    }));
+    $$('.opt[data-id]', body).forEach(b => b.addEventListener('click', () => {
+      const r = +b.dataset.round, id = b.dataset.id;
+      if (r === 1) BK.r1 = BK.r1 === id ? '' : id; else BK.r2 = BK.r2 === id ? '' : id;
+      const y = body.scrollTop; renderBooking(); $('#sheetBody').scrollTop = y;
+    }));
+  }
   if (cur === 'station') {
     $$('[data-seg]', body).forEach(b => b.addEventListener('click', () => {
       BK.round = +b.dataset.seg; BK.station = ''; const y = body.scrollTop; renderBooking(); $('#sheetBody').scrollTop = y;
     }));
     $$('.opt[data-id]', body).forEach(b => b.addEventListener('click', () => {
       const r = +b.dataset.round, id = b.dataset.id;
-      if (BK.pkg === 'FULL') { if (r === 1) BK.r1 = BK.r1 === id ? '' : id; else BK.r2 = BK.r2 === id ? '' : id; }
-      else BK.station = BK.station === id ? '' : id;
+      BK.station = BK.station === id ? '' : id;
       const y = body.scrollTop; renderBooking(); $('#sheetBody').scrollTop = y;
     }));
   }
@@ -1043,7 +1065,9 @@ async function submitBooking() {
       await loadConfig(true);
       if (!STATE.bookingOpen) { closeSheet(); toast(T('ERR_CLOSED', 'ปิดรับจองออนไลน์แล้ว')); return; }
       if (d.error === 'SEAT_FULL') { if (BK.pkg === 'WORKSHOP') BK.station = ''; else if (d.round === 1) BK.r1 = ''; else BK.r2 = ''; }
-      BK.step = steps().indexOf('station'); renderBooking(); showErr(msg); return;
+      const st = steps(); let k = st.indexOf('station');
+      if (BK.pkg === 'FULL') k = st.indexOf(d.round === 2 ? 'r2' : 'r1') >= 0 ? st.indexOf(d.round === 2 ? 'r2' : 'r1') : st.indexOf('r1');
+      BK.step = Math.max(1, k); renderBooking(); showErr(msg); return;
     }
     if (d && d.error === 'CLOSED') { await loadConfig(true); closeSheet(); toast(msg); return; }
     renderBooking(); showErr(msg);
@@ -1084,7 +1108,8 @@ function ticketHTML(b) {
   if (b.r2) rows += `<div class="tk-row"><span>${esc(T('ROUND2_SHORT', 'รอบ 2'))}</span><b>${esc(st(b.r2))}</b></div>`;
   return `<div class="ticket-stage"><div class="ticket" id="ticketEl">
     <div class="tk-top"><span class="art"></span>
-      <small>${esc(T('EVENT_NAME', 'Face of Chiang Dao'))} · The Sacred Night</small>
+      <small class="h1">${esc(T('TK_HEAD1', 'เทศกาล Face of Chiang Dao'))}</small>
+      <small class="h2">${esc(T('TK_HEAD2', 'The Sacred Night — ค่ำคืนอันศักดิ์สิทธิ์'))}</small>
       <h3>${esc(b.pkgName || pkgName(b.pkg))}</h3>
       <p>${esc(T('EVENT_DATE_TEXT', 'วันเสาร์ที่ 16 มกราคม 2570'))} · ${esc(T('HERO_TIME_TEXT', '14.30–19.00 น.'))}</p>
     </div>
@@ -1160,9 +1185,10 @@ async function saveTicketImage(b) {
     g.globalAlpha = .5; g.drawImage(art, 60, -80, W, W * art.height / art.width); g.restore(); g.globalAlpha = 1;
     g.fillStyle = '#383F3F'; g.fillRect(70, 340, W - 140, 50);
     const F = 'Noto Sans Thai, sans-serif';
-    g.fillStyle = '#C6C723'; g.font = `700 30px ${F}`; g.fillText(T('EVENT_NAME', 'Face of Chiang Dao').toUpperCase() + ' · THE SACRED NIGHT', 120, 170);
-    g.fillStyle = '#EFEFEA'; g.font = `800 64px ${F}`; g.fillText(b.pkgName || pkgName(b.pkg), 120, 250);
-    g.fillStyle = '#C8B273'; g.font = `600 32px ${F}`; g.fillText(T('EVENT_DATE_TEXT', 'วันเสาร์ที่ 16 มกราคม 2570') + ' · ' + T('HERO_TIME_TEXT', '14.30–19.00 น.'), 120, 310);
+    g.fillStyle = '#C6C723'; g.font = `700 34px ${F}`; g.fillText(T('TK_HEAD1', 'เทศกาล Face of Chiang Dao'), 120, 158);
+    g.fillStyle = 'rgba(239,239,234,.85)'; g.font = `600 28px ${F}`; g.fillText(T('TK_HEAD2', 'The Sacred Night — ค่ำคืนอันศักดิ์สิทธิ์'), 120, 200);
+    g.fillStyle = '#EFEFEA'; g.font = `800 60px ${F}`; g.fillText(b.pkgName || pkgName(b.pkg), 120, 272);
+    g.fillStyle = '#C8B273'; g.font = `600 30px ${F}`; g.fillText(T('EVENT_DATE_TEXT', 'วันเสาร์ที่ 16 มกราคม 2570') + ' · ' + T('HERO_TIME_TEXT', '14.30–19.00 น.'), 120, 324);
     const qc = document.createElement('canvas'); drawQR(qc, b.code);
     g.imageSmoothingEnabled = false; g.drawImage(qc, (W - 440) / 2, 430, 440, 440); g.imageSmoothingEnabled = true;
     g.fillStyle = '#262b2b'; g.font = `800 64px ui-monospace, Menlo, monospace`; g.textAlign = 'center'; g.fillText(b.code, W / 2, 950); g.textAlign = 'left';
